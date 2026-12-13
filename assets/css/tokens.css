@@ -1,0 +1,73 @@
+/* Design tokens: the ONLY file with raw colors/sizes.
+   Light theme only; dark values arrive in Story 1.2. */
+:root {
+  /* ---------- Palette (raw paint) ---------- */
+  --white:    #FFFFFF;
+  --gray-50:  #FAFAF9;
+  --gray-100: #EFEFEE;
+  --gray-200: #E7E7E6;
+  --gray-300: #CECECD;
+  --gray-400: #9F9F9E;
+  --gray-600: #686866;
+  --gray-800: #232321;
+  --gray-900: #111110;
+
+  --green-700: #15803D;  --green-50: #ECFDF3;  --green-band: #F2FAF4;
+  --blue-700:  #1D4ED8;  --blue-50:  #E8F1FF;
+  --amber-700: #B45309;  --amber-50: #FFF4E0;
+  --violet-700:#6D28D9;  --violet-50:#F3EEFF;
+
+  /* ---------- Roles (components use ONLY these) ---------- */
+  --color-bg:            var(--gray-50);
+  --color-surface:       var(--white);
+  --color-text:          var(--gray-900);
+  --color-text-muted:    var(--gray-600);
+  --color-border:        var(--gray-300);
+  --color-border-strong: var(--gray-400);
+  --color-chip:          var(--gray-100);
+
+  --color-accent:        var(--green-700);  /* brand + actions only */
+  --color-on-accent:     var(--white);
+  --color-accent-tint:   var(--green-50);
+  --color-band:          var(--green-band); /* "Currently building" band */
+
+  --color-header-bg:     var(--white);
+  --color-footer-bg:     var(--gray-800);
+  --color-footer-text:   var(--gray-200);
+
+  --color-status:   var(--gray-600);   /* gray on purpose: the shape + word carry the meaning (decision #20) */
+
+  /* Tier colors (pending your confirm: Beginner/Intermediate/Advanced) */
+  --tier-beginner:          var(--blue-700);
+  --tier-beginner-tint:     var(--blue-50);
+  --tier-intermediate:      var(--amber-700);
+  --tier-intermediate-tint: var(--amber-50);
+  --tier-advanced:          var(--violet-700);
+  --tier-advanced-tint:     var(--violet-50);
+
+  /* ---------- Type ---------- */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-xs:   0.75rem;                    /* 12  chips, status */
+  --text-sm:   0.9375rem;                  /* 15  nav, card body */
+  --text-base: 1rem;                       /* 16 */
+  --text-md:   1.125rem;                   /* 18  secondary intro */
+  --text-lg:   1.25rem;                    /* 20  card titles */
+  --text-xl:   1.375rem;                   /* 22  lead line */
+  --text-2xl:  2rem;                       /* 32  section headings */
+  --text-hero: clamp(2.5rem, 6vw, 4rem);   /* 40–64 name */
+  --leading:   1.55;
+
+  /* ---------- Spacing ---------- */
+  --space-1: 0.25rem;  --space-2: 0.5rem;  --space-3: 0.75rem;
+  --space-4: 1rem;     --space-5: 1.5rem;  --space-6: 2rem;
+  --space-7: 3.5rem;   --space-8: 5.5rem;
+
+  /* ---------- Shape & layout ---------- */
+  --radius-sm:   6px;
+  --radius-md:   12px;
+  --radius-lg:   20px;
+  --radius-xl:   28px;
+  --radius-pill: 999px;
+  --tap-min:     44px;   /* minimum touch target */
+  --content-max: 70rem;  /* 1120px */
+}

@@ -1,0 +1,9 @@
+# Footer links. external: true -> opens in a new tab, safely.
+- title: "GitHub"
+  url: "https://github.com/MKBHL"
+  external: true
+- title: "LinkedIn"
+  url: "https://www.linkedin.com/in/mkbhl/"
+  external: true
+- title: "Projects"
+  url: /projects/
