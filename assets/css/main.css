@@ -127,3 +127,6 @@ a { color: var(--color-accent); }
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* ---------- Page content ---------- */
+.page { padding-block: var(--space-7); }
