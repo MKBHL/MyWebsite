@@ -9,7 +9,7 @@ exclude:
   - src/
   - README.md
 
-default: 
+defaults:
   - scope:
       path: ""
     values:
