@@ -8,3 +8,9 @@ exclude:
   - docs/
   - src/
   - README.md
+
+default: 
+  - scope:
+      path: ""
+    values:
+      layout: "default"
