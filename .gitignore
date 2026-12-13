@@ -3,3 +3,12 @@ logs/
 
 # macOS Finder metadata
 .DS_Store
+
+# Jekyll build output and caches (regenerated on every build)
+_site/
+.jekyll-cache/
+.sass-cache/
+
+# Bundler local installs
+.bundle/
+vendor/
