@@ -1,0 +1,19 @@
+<div class="accent-strip" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="wordmark" href="{{ '/' | relative_url }}">mkbhl<span class="wordmark__dot">.</span></a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        {% for item in site.data.navigation %}
+          <li>
+            <a href="{{ item.url | relative_url }}"
+               {% if item.url == "/" %}{% if page.url == "/" or page.url == "/index.html" %}aria-current="page"{% endif %}
+               {% elsif page.url contains item.url %}aria-current="page"{% endif %}>
+              {{ item.title }}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </div>
+</header>
