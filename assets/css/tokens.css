@@ -35,8 +35,7 @@
   --color-footer-bg:     var(--gray-800);
   --color-footer-text:   var(--gray-200);
 
-  --color-status-good:   var(--green-700);  /* ● In progress */
-  --color-status-warn:   var(--amber-700);  /* ● Exploring   */
+  --color-status:   var(--gray-600);   /* gray on purpose: the shape + word carry the meaning (decision #20) */
 
   /* Tier colors (pending your confirm: Beginner/Intermediate/Advanced) */
   --tier-beginner:          var(--blue-700);
