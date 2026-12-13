@@ -1,0 +1,10 @@
+title: Marcus Hauen-Limkilde
+description: "Computer Science student at Cal Poly SLO building embedded systems, wearable devices, and software."
+url: "https://mkbhl.com"
+baseurl: ""
+
+exclude:
+  - logs/
+  - docs/
+  - src/
+  - README.md
