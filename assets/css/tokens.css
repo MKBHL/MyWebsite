@@ -1,5 +1,12 @@
 /* Design tokens: the ONLY file with raw colors/sizes.
-   Light theme only; dark values arrive in Story 1.2. */
+   Every color role is written ONCE as light-dark(<light>, <dark>), so both themes sit side by side.
+   Which side the browser picks comes from `color-scheme`:
+     - default: follows the device (works with JavaScript off)
+     - data-theme="light" / "dark" on <html>: a saved choice from the footer switch */
+:root { color-scheme: light dark; }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+
 :root {
   /* ---------- Palette (raw paint) ---------- */
   --white:    #FFFFFF;
@@ -17,33 +24,48 @@
   --amber-700: #B45309;  --amber-50: #FFF4E0;
   --violet-700:#6D28D9;  --violet-50:#F3EEFF;
 
+  /* Dark-theme paint (from the approved dark mockup) */
+  --dark-950: #050505;   /* page background */
+  --dark-850: #161615;   /* header */
+  --dark-800: #1A1A19;   /* chips */
+  --dark-750: #1C1C1B;   /* footer */
+  --green-400: #4ADE80;  --green-950: #052E16;  --green-dark-tint: #11261A;  --green-dark-band: #0E1A12;
+  --blue-300:  #93B4FF;  --blue-dark-tint:   #14203A;
+  --amber-400: #FBBF24;  --amber-dark-tint:  #2B2012;
+  --violet-300:#C4B5FD;  --violet-dark-tint: #221A38;
+
   /* ---------- Roles (components use ONLY these) ---------- */
-  --color-bg:            var(--gray-50);
-  --color-surface:       var(--white);
-  --color-text:          var(--gray-900);
-  --color-text-muted:    var(--gray-600);
-  --color-border:        var(--gray-300);
-  --color-border-strong: var(--gray-400);
-  --color-chip:          var(--gray-100);
+  --color-bg:            light-dark(var(--gray-50), var(--dark-950));
+  --color-surface:       light-dark(var(--white), var(--gray-900));
+  --color-text:          light-dark(var(--gray-900), var(--gray-200));
+  --color-text-muted:    light-dark(var(--gray-600), var(--gray-400));
+  --color-border:        light-dark(var(--gray-300), var(--gray-800));
+  --color-border-strong: light-dark(var(--gray-400), var(--gray-600));
+  --color-chip:          light-dark(var(--gray-100), var(--dark-800));
 
-  --color-accent:        var(--green-700);  /* brand + actions only */
-  --color-on-accent:     var(--white);
-  --color-accent-tint:   var(--green-50);
-  --color-band:          var(--green-band); /* "Currently building" band */
+  --color-accent:        light-dark(var(--green-700), var(--green-400));  /* brand + actions only */
+  --color-on-accent:     light-dark(var(--white), var(--green-950));
+  --color-accent-tint:   light-dark(var(--green-50), var(--green-dark-tint));
+  --color-band:          light-dark(var(--green-band), var(--green-dark-band)); /* "Currently building" band */
 
-  --color-header-bg:     var(--white);
-  --color-footer-bg:     var(--gray-800);
-  --color-footer-text:   var(--gray-200);
+  --color-header-bg:     light-dark(var(--white), var(--dark-850));
+  --color-footer-bg:     light-dark(var(--gray-800), var(--dark-750));
+  --color-footer-text:   light-dark(var(--gray-200), var(--gray-300));
 
-  --color-status:   var(--gray-600);   /* gray on purpose: the shape + word carry the meaning (decision #20) */
+  /* Footer theme switch: drawn in the OPPOSITE of the active theme (decision #24) */
+  --color-switch-track:   light-dark(var(--dark-950), var(--gray-200));
+  --color-switch-knob:    light-dark(var(--white), var(--gray-900));
+  --color-switch-outline: light-dark(var(--gray-400), var(--gray-200));
 
-  /* Tier colors (pending your confirm: Beginner/Intermediate/Advanced) */
-  --tier-beginner:          var(--blue-700);
-  --tier-beginner-tint:     var(--blue-50);
-  --tier-intermediate:      var(--amber-700);
-  --tier-intermediate-tint: var(--amber-50);
-  --tier-advanced:          var(--violet-700);
-  --tier-advanced-tint:     var(--violet-50);
+  --color-status:   light-dark(var(--gray-600), var(--gray-400));   /* gray on purpose: the shape + word carry the meaning (decision #20) */
+
+  /* Tier colors: Beginner blue, Intermediate amber, Advanced violet (decisions #13, #20) */
+  --tier-beginner:          light-dark(var(--blue-700), var(--blue-300));
+  --tier-beginner-tint:     light-dark(var(--blue-50), var(--blue-dark-tint));
+  --tier-intermediate:      light-dark(var(--amber-700), var(--amber-400));
+  --tier-intermediate-tint: light-dark(var(--amber-50), var(--amber-dark-tint));
+  --tier-advanced:          light-dark(var(--violet-700), var(--violet-300));
+  --tier-advanced-tint:     light-dark(var(--violet-50), var(--violet-dark-tint));
 
   /* ---------- Type ---------- */
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
