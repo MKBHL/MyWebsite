@@ -41,9 +41,15 @@ Why Jekyll over plain HTML: the header, footer and nav are written once and reus
 │   │   ├── tokens.css   # ALL colors, fonts, sizes, spacing (design tokens)
 │   │   └── main.css     # styles; uses tokens only, never raw values
 │   └── fonts/           # self-hosted Inter (variable) + its OFL license
+├── .github/
+│   ├── workflows/       # checks.yml (every PR), deploy.yml (every push to main)
+│   └── dependabot.yml   # weekly dependency update PRs
 ├── docs/                # PRD, design decisions, user stories (not published)
 ├── index.html           # home page
 ├── Gemfile / Gemfile.lock  # Ruby dependencies (like requirements.txt + a lockfile)
+├── package.json / package-lock.json  # Node tools used only by the checks
+├── .htmlvalidate.json / .pa11yci.json  # check settings (.pa11yci.json lists the pages to test)
+├── .ruby-version        # Ruby version for CI and local
 ├── CNAME                # tells GitHub Pages the custom domain (do not delete)
 └── README.md
 ```
@@ -103,9 +109,31 @@ Every change follows the same loop, even though this is a small project:
 
 Branch names: `feature/<short-name>`, `fix/<short-name>`, `docs/<short-name>`.
 
+## Checks on every pull request
+
+`.github/workflows/checks.yml` builds the site and runs three checks. Any failure blocks the merge (the `main` ruleset requires them).
+
+| Check | Tool | What fails it |
+|---|---|---|
+| Links, images, https | html-proofer | Broken internal or external link, image without `alt`, `http://` link |
+| HTML validity | html-validate (`standard`) | Unclosed or mis-nested tags, invalid attributes |
+| Accessibility | pa11y-ci (WCAG 2 AA) | Missing text alternatives, empty links, low contrast, missing labels, … |
+
+**Run the same checks locally** (first time: `bundle install` and `npm install`):
+```bash
+bundle exec jekyll build
+bundle exec htmlproofer ./_site --ignore-status-codes 999   # 999 = LinkedIn blocking bots
+npm run validate                                            # prints nothing when valid
+# accessibility needs the site running: in a second tab run `bundle exec jekyll serve`, then:
+npm run a11y
+```
+**Adding a page?** Also add its URL to `.pa11yci.json`, or it won't be accessibility-tested.
+
+Dependabot (`.github/dependabot.yml`) opens weekly PRs for gem, npm and action updates; they run the same checks.
+
 ## Deploy
 
-Merging into `main` deploys through GitHub Pages. Story 1.3 will switch this to a GitHub Actions workflow that builds with the same Jekyll version used locally and runs checks on every PR.
+Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site with the exact gem versions in `Gemfile.lock` and publishes it to GitHub Pages. To redeploy without a change: Actions tab → "Deploy to GitHub Pages" → Run workflow. Diagram and details: `docs/stories/1.3-ci-deploy/notes.md`.
 
 ## Hosting
 

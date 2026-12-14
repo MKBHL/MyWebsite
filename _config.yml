@@ -6,8 +6,9 @@ baseurl: ""
 exclude:
   - logs/
   - docs/
-  - src/
   - README.md
+  - package.json
+  - package-lock.json
 
 defaults:
   - scope:

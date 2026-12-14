@@ -1,0 +1,13 @@
+{
+  "name": "mkbhl-site-checks",
+  "private": true,
+  "description": "Dev-only tools for the PR checks. Not part of the website.",
+  "scripts": {
+    "validate": "html-validate \"_site/**/*.html\"",
+    "a11y": "pa11y-ci"
+  },
+  "devDependencies": {
+    "html-validate": "11.29.0",
+    "pa11y-ci": "5.0.0"
+  }
+}

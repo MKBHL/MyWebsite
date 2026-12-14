@@ -12,3 +12,6 @@ _site/
 # Bundler local installs
 .bundle/
 vendor/
+
+# Node tools for the PR checks (installed from package-lock.json)
+node_modules/

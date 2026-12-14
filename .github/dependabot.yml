@@ -1,0 +1,27 @@
+# Dependabot checks weekly for newer versions and opens a PR for each update.
+# Those PRs go through the same checks.yml as everything else before merging.
+version: 2
+updates:
+  - package-ecosystem: bundler        # Gemfile / Gemfile.lock (Jekyll, html-proofer, …)
+    directory: "/"
+    schedule:
+      interval: weekly
+    groups:
+      gems:
+        patterns: ["*"]               # one PR for all gem updates instead of one each
+
+  - package-ecosystem: npm            # package.json / package-lock.json (html-validate, pa11y-ci)
+    directory: "/"
+    schedule:
+      interval: weekly
+    groups:
+      node-tools:
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions # the pinned actions in .github/workflows/
+    directory: "/"
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
