@@ -336,3 +336,21 @@ Status key: **Accepted** (in effect) · **Proposed** (leaning, not final) · **S
 | Separate jobs per tool | Clearer status names, but needs the built site passed between jobs (two more actions to pin); one job keeps one required check |
 
 **Also decided:** LinkedIn's status 999 (bot block) is ignored; every other external link is checked. Future nav pages exist as "Coming soon" stubs so links stay honest and the live site has no 404s.
+
+---
+
+## 23. Which Ruby version should the site build with?
+
+**Status:** Accepted · 2026-12-14 (supersedes the 3.4.1 pin from #16)
+
+**Decision:** Ruby **3.4.13**, pinned in `.ruby-version`, used both by CI and on the Mac (via chruby).
+
+**Why it changed:** the first real CI run failed: GitHub's `ubuntu-latest` image (Ubuntu 26.04) only provides the newest patch of each Ruby series, so 3.4.1 was unavailable. 3.4.13 is also ~a year of bug and security fixes newer.
+
+| Route | Why not chosen |
+|---|---|
+| Stay on 3.4.1 | Not available on GitHub's current runner image; CI can't run |
+| `.ruby-version` = `3.4` (always newest 3.4.x) | CI and Mac could silently drift apart on patch versions |
+| Ruby 4.0.10 (newest stable, checked 2026-12-14) | A major version; Ruby 3.4 already broke Jekyll once (`bigdecimal`), and Jekyll 4.4.1 on Ruby 4.0 is unverified. Too big a change to bundle into a CI fix |
+
+**Revisit:** upgrade to Ruby 4.0 as its own chore PR: change `.ruby-version` on a branch, let the PR checks prove it works. Also bump the patch version when the runner image moves past 3.4.13.
