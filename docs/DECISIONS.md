@@ -354,3 +354,36 @@ Status key: **Accepted** (in effect) · **Proposed** (leaning, not final) · **S
 | Ruby 4.0.10 (newest stable, checked 2026-12-14) | A major version; Ruby 3.4 already broke Jekyll once (`bigdecimal`), and Jekyll 4.4.1 on Ruby 4.0 is unverified. Too big a change to bundle into a CI fix |
 
 **Revisit:** upgrade to Ruby 4.0 as its own chore PR: change `.ruby-version` on a branch, let the PR checks prove it works. Also bump the patch version when the runner image moves past 3.4.13.
+
+---
+
+## 24. Where does the light/dark control go, and what does it look like?
+
+**Status:** Accepted · 2026-12-14 (changes Story 1.2, which had a header button)
+
+**Decision:** a **slider switch in the footer** (sun · switch · moon), drawn in the **opposite of the active theme**: dark track + white knob in light mode, light track + dark knob in dark mode. No green. Built as `<button role="switch" aria-checked>` named "Dark mode".
+
+| Route | Why not chosen |
+|---|---|
+| Icon button in the header (original plan) | Takes header space next to the nav, which is already tight on phones; the switch is a rarely used override because the site follows the device setting by default |
+| Green "on" color | Green is reserved for brand + actions (DECISIONS #20); a contrasting neutral reads as "the other theme" |
+| Three-way control (device / light / dark) | More honest, but more UI for a portfolio; the two-way switch shows the current theme and saving a choice overrides the device |
+
+**Tradeoff accepted:** a footer control is less discoverable, and once a visitor flips it there is no way back to "follow device" short of clearing site data. Revisit if feedback says people can't find it.
+**Mockup:** design canvas → "Feedback round 2" → Footer theme switch.
+
+---
+
+## 25. How are the two themes' colors written?
+
+**Status:** Accepted · 2026-12-14
+
+**Decision:** each color role is defined **once** as `light-dark(<light>, <dark>)` in `tokens.css`. `color-scheme: light dark` on `<html>` makes the browser follow the device; `data-theme="light"|"dark"` on `<html>` (set by the footer switch) pins it.
+
+| Route | Why not chosen |
+|---|---|
+| A separate dark block (`[data-theme="dark"] { … }`) plus a copy inside `@media (prefers-color-scheme: dark)` | The usual pattern, but every dark color is written twice (once for the device setting, once for the switch); easy to update one and forget the other |
+| Only `[data-theme]`, set by JavaScript | Breaks the "works with JavaScript off" criterion |
+
+**Why:** light and dark values sit side by side on one line, which is exactly Story 1.2's goal, and the device setting works with no JavaScript. `color-scheme` also makes scrollbars and form controls match the theme. `light-dark()` is supported in current Chrome, Safari and Firefox (since 2024).
+**Verified 2026-12-14:** headless Chromium, built site: device light/dark × no attribute / `light` / `dark` → all six combinations picked the right colors.
