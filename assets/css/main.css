@@ -119,6 +119,52 @@ a { color: var(--color-accent); }
 }
 .footer-links a:hover { text-decoration: underline; }
 
+.site-footer__end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+/* ---------- Theme switch (footer) ---------- */
+.theme-switch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-footer-text);
+}
+.theme-switch[hidden] { display: none; }   /* shown by theme.js */
+.theme-switch__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);                 /* full 44px tap area around a smaller track */
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+.theme-switch__track {
+  position: relative;
+  display: block;
+  width: 44px;
+  height: 26px;
+  border-radius: var(--radius-pill);
+  background: var(--color-switch-track);
+  box-shadow: inset 0 0 0 1px var(--color-switch-outline);
+}
+.theme-switch__knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-pill);
+  background: var(--color-switch-knob);
+}
+.theme-switch__button[aria-checked="true"] .theme-switch__knob { transform: translateX(18px); }
+
 /* Screen-reader-only text */
 .visually-hidden {
   position: absolute;
