@@ -1,0 +1,46 @@
+# Runs on every pull request into main. Any failing step fails the PR.
+# Same pinning + least-privilege rules as deploy.yml.
+name: PR checks
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  site-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Ruby (version from .ruby-version, gems from Gemfile.lock)
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        with:
+          bundler-cache: true
+
+      - name: Set up Node (tools from package-lock.json)
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Build the site
+        run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
+
+      - name: Links, image alt text, https (html-proofer)
+        # 999 = LinkedIn's "no bots" response, not a real broken link
+        run: bundle exec htmlproofer ./_site --ignore-status-codes 999
+
+      - name: Install Node tools
+        run: npm ci
+
+      - name: HTML validity (html-validate)
+        run: npm run validate
