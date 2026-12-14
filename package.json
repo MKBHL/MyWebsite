@@ -3,9 +3,11 @@
   "private": true,
   "description": "Dev-only tools for the PR checks. Not part of the website.",
   "scripts": {
-    "validate": "html-validate \"_site/**/*.html\""
+    "validate": "html-validate \"_site/**/*.html\"",
+    "a11y": "pa11y-ci"
   },
   "devDependencies": {
-    "html-validate": "11.29.0"
+    "html-validate": "11.29.0",
+    "pa11y-ci": "5.0.0"
   }
 }
