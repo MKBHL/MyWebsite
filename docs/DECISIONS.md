@@ -376,7 +376,7 @@ Status key: **Accepted** (in effect) · **Proposed** (leaning, not final) · **S
 
 ## 25. How are the two themes' colors written?
 
-**Status:** Accepted · 2026-12-14
+**Status:** Accepted · 2026-12-14 · amended by #26 (no longer follows the device; `light-dark()` itself stays)
 
 **Decision:** each color role is defined **once** as `light-dark(<light>, <dark>)` in `tokens.css`. `color-scheme: light dark` on `<html>` makes the browser follow the device; `data-theme="light"|"dark"` on `<html>` (set by the footer switch) pins it.
 
@@ -387,3 +387,22 @@ Status key: **Accepted** (in effect) · **Proposed** (leaning, not final) · **S
 
 **Why:** light and dark values sit side by side on one line, which is exactly Story 1.2's goal, and the device setting works with no JavaScript. `color-scheme` also makes scrollbars and form controls match the theme. `light-dark()` is supported in current Chrome, Safari and Firefox (since 2024).
 **Verified 2026-12-14:** headless Chromium, built site: device light/dark × no attribute / `light` / `dark` → all six combinations picked the right colors.
+
+---
+
+## 26. Should the site follow the visitor's device light/dark setting?
+
+**Status:** Accepted · 2026-12-20 (amends #25 and Story 1.2 task #18)
+
+**Decision:** **No.** The site opens **light** for everyone. It is dark **only** when the visitor turns the footer switch on, and that choice is remembered. `color-scheme: light` by default; `data-theme="dark"` (set by the switch, or by the head script from a saved choice) flips it.
+
+| Route | Why not chosen |
+|---|---|
+| Follow the device (`prefers-color-scheme`), switch overrides (previous plan) | Marcus wants light to be the site's identity; dark is an opt-in |
+| Dark by default | Same reason, reversed |
+
+**Tradeoff accepted:** visitors whose device is in dark mode first see the light site (bright at night) until they find the footer switch.
+**Side benefit:** the switch is now a true two-state control (light/dark), which removes the "no way back to follow-device" limitation noted in #24.
+**Still true from #25:** every color is written once as `light-dark(light, dark)`; only what picks the side changed.
+**Verified 2026-12-20 (headless Chromium):** device light and dark both open light; switch → dark, remembered across reload; switch again → light, remembered; storage blocked → switch works for the page, no errors; JavaScript off → light, switch hidden.
+

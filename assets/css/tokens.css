@@ -1,11 +1,10 @@
 /* Design tokens: the ONLY file with raw colors/sizes.
    Every color role is written ONCE as light-dark(<light>, <dark>), so both themes sit side by side.
-   Which side the browser picks comes from `color-scheme`:
-     - default: follows the device (works with JavaScript off)
-     - data-theme="light" / "dark" on <html>: a saved choice from the footer switch */
-:root { color-scheme: light dark; }
-:root[data-theme="light"] { color-scheme: light; }
-:root[data-theme="dark"]  { color-scheme: dark; }
+   Which side the browser picks comes from `color-scheme` (DECISIONS #26):
+     - default: LIGHT, whatever the device is set to (also with JavaScript off)
+     - data-theme="dark" on <html>: the visitor chose dark with the footer switch */
+:root { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 :root {
   /* ---------- Palette (raw paint) ---------- */
