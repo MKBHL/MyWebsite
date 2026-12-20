@@ -41,3 +41,29 @@ As **a visitor**, I want the site to open in light mode and to have a light/dark
 **Out of scope:** more color variants (pending feedback), animated logo, any page content.
 
 **Definition of done:** branch `feature/theme-toggle` → PR linking this story and its tasks → criteria checked → PR checks pass → self-review → merge.
+
+---
+
+### #23 Contrast check results (2026-12-20)
+
+Computed from `tokens.css` (WCAG formula), every text/background pair, both themes. Minimum for normal text: 4.5:1.
+
+| Pair | Light | Dark | |
+|---|---|---|---|
+| Body text on page | 18.09 | 16.47 | ✅ |
+| Muted text on page | 5.35 | 7.69 | ✅ |
+| Links / accent on page | 4.80 | 11.70 | ✅ |
+| Wordmark on header | 18.89 | 14.63 | ✅ |
+| Nav links on header | 5.58 | 6.84 | ✅ |
+| Active nav / logo dot on header | 5.02 | 10.39 | ✅ |
+| Footer text + links on footer | 12.72 | 10.83 | ✅ |
+| *Planned:* text / muted / status on cards | 18.89 / 5.58 / 5.58 | 15.27 / 7.13 / 7.13 | ✅ |
+| *Planned:* muted text on chips | 4.85 | 6.57 | ✅ |
+| *Planned:* button text on accent | 5.02 | 8.55 | ✅ |
+| *Planned:* text on "Currently building" band | 17.77 | 14.44 | ✅ |
+| *Planned:* tier color on its tint (Beginner / Intermediate / Advanced) | 5.89 / 4.61 / 6.25 | 7.87 / 9.54 / 8.94 | ✅ |
+| *Planned:* tier color as text on cards | 6.70 / 5.02 / 7.10 | 9.19 / 11.32 / 10.23 | ✅ |
+
+0 failures. Tightest: Intermediate chip in light mode (4.61) and links on the light page (4.80); don't darken those backgrounds.
+
+**Kept honest by CI:** `.pa11yci.json` now tests every page twice: as loaded (light) and after clicking the footer switch (dark). Proven: a deliberately too-dark muted color made the dark run fail with 8 contrast errors while the light run passed.
