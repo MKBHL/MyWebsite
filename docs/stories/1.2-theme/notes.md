@@ -1,6 +1,6 @@
 # Story 1.2: Light/dark theme, build notes
 
-Story and acceptance criteria: [`../story-1.2-light-dark-theme.md`](../story-1.2-light-dark-theme.md) · Story issue #15 · Tasks #17–#25, #39
+Story and acceptance criteria: [`story.md`](story.md) · Story issue #15 · Tasks #17–#25, #39
 
 ## How the theme is chosen
 

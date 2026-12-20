@@ -1,11 +1,11 @@
-# Mian navigation. Order here = order on the site
+# Main navigation. Order here = order on the site.
 - title: About
   url: /
 - title: Experience
   url: /experience/
 - title: Projects
   url: /projects/
-- title: Off the Keyboard
+- title: Off the keyboard
   url: /off-the-keyboard/
 - title: Game
   url: /game/

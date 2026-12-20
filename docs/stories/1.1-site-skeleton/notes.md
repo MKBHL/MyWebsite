@@ -1,6 +1,6 @@
 # Story 1.1: Site skeleton, build notes
 
-Story and acceptance criteria: [`../story-1.1-site-skeleton.md`](../story-1.1-site-skeleton.md) · Story issue #4 · Tasks #5–#14
+Story and acceptance criteria: [`story.md`](story.md) · Story issue #4 · Tasks #5–#14
 
 ## What was built
 
