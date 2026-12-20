@@ -33,14 +33,16 @@ Why Jekyll over plain HTML: the header, footer and nav are written once and reus
 │   └── footer_links.yml # footer links
 ├── _includes/
 │   ├── header.html      # shared header (loops over navigation.yml)
-│   └── footer.html      # shared footer (loops over footer_links.yml)
+│   ├── footer.html      # shared footer (loops over footer_links.yml)
+│   └── components/      # reusable pieces, e.g. theme-switch.html
 ├── _layouts/
 │   └── default.html     # the frame every page is placed into
 ├── assets/
 │   ├── css/
 │   │   ├── tokens.css   # ALL colors, fonts, sizes, spacing (design tokens)
 │   │   └── main.css     # styles; uses tokens only, never raw values
-│   └── fonts/           # self-hosted Inter (variable) + its OFL license
+│   ├── fonts/           # self-hosted Inter (variable) + its OFL license
+│   └── js/theme.js      # footer light/dark switch
 ├── .github/
 │   ├── workflows/       # checks.yml (every PR), deploy.yml (every push to main)
 │   └── dependabot.yml   # weekly dependency update PRs
@@ -86,6 +88,8 @@ grep -rn "#[0-9A-Fa-f]\{6\}" --include=*.css --include=*.html . | grep -v -e tok
 ```
 The order in the file is the order on the site. Footer links work the same way in `_data/footer_links.yml` (add `external: true` for links to other sites; they open in a new tab safely).
 
+**Light/dark theme:** the site is light by default; dark only when a visitor turns on the footer switch (remembered per browser). Every color in `tokens.css` is written once as `light-dark(<light>, <dark>)`, so a new color needs both values on one line. How it works: `docs/stories/1.2-theme/notes.md`.
+
 ## Troubleshooting
 
 | Symptom | Cause / fix |
@@ -95,6 +99,8 @@ The order in the file is the order on the site. Footer links work the same way i
 | "Index of /" page | No `index.html` was built: check it exists and `_config.yml` is valid |
 | A CSS edit "disappears" | You edited the copy in `_site/`. Edit `assets/css/` instead |
 | `_config.yml` change does nothing | Restart the server; also check spelling (Jekyll ignores unknown keys silently) |
+| `npm run a11y`: `ERR_CONNECTION_REFUSED` on every page | The site isn't running. Start `bundle exec jekyll serve` in another tab, or `bundle exec jekyll serve --detach` (stop it later with `pkill -f "jekyll serve"`) |
+| Theme switch not visible | It's hidden until `assets/js/theme.js` runs: check the browser console for errors, and that JavaScript is on |
 
 ## Workflow
 
