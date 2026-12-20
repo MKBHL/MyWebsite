@@ -97,8 +97,9 @@ a { color: var(--color-accent); }
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: var(--space-4);
-  padding-block: var(--space-6);
+  gap: var(--space-3);
+  row-gap: 0;                    /* when it wraps on phones, rows sit tight (links are 44px tall already) */
+  padding-block: var(--space-3); /* was --space-6: footer ~1/3 shorter (108→76px desktop, 215→143px phone) */
 }
 .site-footer__copy { font-weight: 600; }
 
@@ -119,6 +120,55 @@ a { color: var(--color-accent); }
 }
 .footer-links a:hover { text-decoration: underline; }
 
+.site-footer__end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-5);
+  row-gap: 0;
+}
+
+/* ---------- Theme switch (footer) ---------- */
+.theme-switch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-footer-text);
+}
+.theme-switch[hidden] { display: none; }   /* shown by theme.js */
+.theme-switch__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);                 /* full 44px tap area around a smaller track */
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+.theme-switch__track {
+  position: relative;
+  display: block;
+  width: 44px;
+  height: 26px;
+  border-radius: var(--radius-pill);
+  background: var(--color-switch-track);
+  box-shadow: inset 0 0 0 1px var(--color-switch-outline);
+}
+.theme-switch__knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-pill);
+  background: var(--color-switch-knob);
+}
+.theme-switch__button[aria-checked="true"] .theme-switch__knob { transform: translateX(18px); }
+.theme-switch__knob  { transition: transform 150ms ease; }
+.theme-switch__track { transition: background-color 150ms ease; }
+
 /* Screen-reader-only text */
 .visually-hidden {
   position: absolute;
@@ -130,3 +180,25 @@ a { color: var(--color-accent); }
 
 /* ---------- Page content ---------- */
 .page { padding-block: var(--space-7); }
+
+/* ---------- Focus ring (keyboard users) ---------- */
+/* :focus-visible shows only for keyboard/Tab focus, not on mouse clicks.
+   Contrast ≥ 3:1 against every background it sits on (checked 2026-12-20: 4.8–12.7:1). */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+.site-footer :focus-visible { outline-color: var(--color-footer-text); }  /* green is too dim on the dark footer */
+
+/* ---------- Reduced motion ---------- */
+/* Visitors who turned on "Reduce motion" get instant changes: no slides, fades or smooth scrolling. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+

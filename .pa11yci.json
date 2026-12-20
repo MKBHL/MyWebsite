@@ -1,15 +1,57 @@
 {
   "defaults": {
     "standard": "WCAG2AA",
-    "runners": ["axe", "htmlcs"],
+    "runners": [
+      "axe",
+      "htmlcs"
+    ],
     "timeout": 30000,
-    "chromeLaunchConfig": { "args": ["--no-sandbox"] }
+    "chromeLaunchConfig": {
+      "args": [
+        "--no-sandbox"
+      ]
+    }
   },
   "urls": [
     "http://127.0.0.1:4000/",
     "http://127.0.0.1:4000/experience/",
     "http://127.0.0.1:4000/projects/",
     "http://127.0.0.1:4000/off-the-keyboard/",
-    "http://127.0.0.1:4000/game/"
+    "http://127.0.0.1:4000/game/",
+    {
+      "url": "http://127.0.0.1:4000/",
+      "actions": [
+        "click element .theme-switch__button",
+        "wait for element html[data-theme=dark] to be added"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:4000/experience/",
+      "actions": [
+        "click element .theme-switch__button",
+        "wait for element html[data-theme=dark] to be added"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:4000/projects/",
+      "actions": [
+        "click element .theme-switch__button",
+        "wait for element html[data-theme=dark] to be added"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:4000/off-the-keyboard/",
+      "actions": [
+        "click element .theme-switch__button",
+        "wait for element html[data-theme=dark] to be added"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:4000/game/",
+      "actions": [
+        "click element .theme-switch__button",
+        "wait for element html[data-theme=dark] to be added"
+      ]
+    }
   ]
 }
