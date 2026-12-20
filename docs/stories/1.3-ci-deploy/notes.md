@@ -1,6 +1,6 @@
 # Story 1.3: CI checks and deploy, build notes
 
-Story and acceptance criteria: [`../story-1.3-ci-deploy.md`](../story-1.3-ci-deploy.md) · Story issue #16 · Tasks #26–#35
+Story and acceptance criteria: [`story.md`](story.md) · Story issue #16 · Tasks #26–#35
 
 ## #26 Research: deploying Pages with a custom Actions workflow (checked 2026-12-14)
 
