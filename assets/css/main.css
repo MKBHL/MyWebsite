@@ -166,6 +166,8 @@ a { color: var(--color-accent); }
   background: var(--color-switch-knob);
 }
 .theme-switch__button[aria-checked="true"] .theme-switch__knob { transform: translateX(18px); }
+.theme-switch__knob  { transition: transform 150ms ease; }
+.theme-switch__track { transition: background-color 150ms ease; }
 
 /* Screen-reader-only text */
 .visually-hidden {
@@ -178,3 +180,25 @@ a { color: var(--color-accent); }
 
 /* ---------- Page content ---------- */
 .page { padding-block: var(--space-7); }
+
+/* ---------- Focus ring (keyboard users) ---------- */
+/* :focus-visible shows only for keyboard/Tab focus, not on mouse clicks.
+   Contrast ≥ 3:1 against every background it sits on (checked 2026-12-20: 4.8–12.7:1). */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+.site-footer :focus-visible { outline-color: var(--color-footer-text); }  /* green is too dim on the dark footer */
+
+/* ---------- Reduced motion ---------- */
+/* Visitors who turned on "Reduce motion" get instant changes: no slides, fades or smooth scrolling. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
