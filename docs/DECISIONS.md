@@ -406,3 +406,20 @@ Status key: **Accepted** (in effect) · **Proposed** (leaning, not final) · **S
 **Still true from #25:** every color is written once as `light-dark(light, dark)`; only what picks the side changed.
 **Verified 2026-12-20 (headless Chromium):** device light and dark both open light; switch → dark, remembered across reload; switch again → light, remembered; storage blocked → switch works for the page, no errors; JavaScript off → light, switch hidden.
 
+
+---
+
+## 27. CodeQL: GitHub's default setup or our own workflow?
+
+**Status:** Accepted · 2026-12-20
+
+**Decision:** **advanced setup**: `.github/workflows/codeql.yml` lists the languages explicitly (`javascript-typescript`, `ruby`, `actions`), runs on PRs, pushes to `main`, and weekly; actions pinned to commit SHAs like the other workflows.
+
+**Why:** default setup only analyzed Ruby and Actions, even after `theme.js` was merged to `main` and after disabling/re-enabling it. GitHub's language stats for the repo (checked via the API) still listed only CSS, HTML and Ruby, so default setup had no JavaScript to detect. Linguist's vendor/documentation rules do not exclude `assets/js/theme.js`, so this looks like a lag in GitHub's language detection (unverified). Our own workflow doesn't depend on that detection.
+
+| Route | Why not chosen |
+|---|---|
+| Keep default setup and wait | Unknown how long detection takes; `theme.js` stays unscanned meanwhile |
+| Default setup only | Can't add a language from the UI |
+
+**Cost:** one more workflow to keep updated (Dependabot already bumps its actions weekly). Default setup must be **turned off**, or GitHub rejects the workflow's uploads.
